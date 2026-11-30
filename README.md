@@ -1,16 +1,21 @@
-# RevData — Source Code Download (v2.1)
+# RevData — Source Code Download (v2.2)
 
-Repositori ini berisi **paket unduhan source code aplikasi RevData v2.1** — aplikasi web (Next.js 16) yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit, snapshot impor, dan mesin cetak tag harga.
+Repositori ini berisi **paket unduhan source code aplikasi RevData v2.2 — Liquid Glass Edition** — aplikasi web (Next.js 16) yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit, snapshot impor, dan mesin cetak tag harga.
 
 > **Dari Ekspor Excel POS menjadi Database Modern — setiap harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
-- **File ZIP (langsung):** [RevData-v2.1-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/raw/main/RevData-v2.1-source.zip)
+- **File ZIP (langsung):** [RevData-v2.2-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/raw/main/RevData-v2.2-source.zip)
 - **GitHub Release (terbaru):** https://github.com/AhmadFahriPratama/RevData-Download/releases/latest
 
 ## Fitur Ringkas
 
+- **Tema Liquid Glass Sapphire** — glassmorphism + neumorphism ala aplikasi desktop premium: kabut perak, kartu kaca dengan bingkai kilau spekular, orb cahaya ambien, dock navigasi terkategori, aksen Royal Sapphire.
+- **Custom loading "made by Fahri Pratama"** — overlay kaca dengan medali cincin VSync berputar + animasi logo loading di splash screen; tampil saat impor Excel dan generate draf pesanan.
+- **Mode Pribadi (tutup saldo)** — satu klik ikon mata di topbar menyembunyikan seluruh nilai uang/saldo menjadi `Rp ••••••` agar tidak terbaca khalayak umum; pilihan bertahan antar sesi.
+- **Grafik dimaksimalkan** — margin mingguan 3 seri interaktif (Umum/Bakul/Grosir Kota) dengan grid, garis rata-rata, dan inspektur hover; donat komposisi nilai stok per kategori; bar top produk berdasarkan nilai stok; ring kepatuhan aturan margin.
+- **Pengorderan ditingkatkan** — tab Draf/Riwayat berhitung, pencarian pemasok/produk/SKU, medali inisial pemasok, kolom kesehatan stok berwarna (kritis/menipis/aman), ringkasan jumlah item & unit.
 - **Onboarding 4 langkah** — identitas toko → sumber data → impor Excel → pemberian margin; muncul otomatis saat database kosong.
 - **Snapshot impor + diff** — setiap impor membuat snapshot versi dengan tabel perubahan (tambah/ubah/hilang) sebelum commit ke database.
 - **Mesin profit dua lapis** — rentang margin global + margin khusus per level harga; saran harga otomatis dari harga beli.
@@ -21,7 +26,7 @@ Repositori ini berisi **paket unduhan source code aplikasi RevData v2.1** — ap
 - **8 template bawaan + preset kustom 9 zona** — ekspor/impor preset dalam format JSON.
 - **Preset roll 58 mm & A4** — dukungan printer termal 58 mm dan lembar A4 (30×50, 40×60, 50×75, barcode 32×20).
 - **Ekspor PDF vektor font ter-embed** + **Strip Uji Cetak 58 mm** untuk verifikasi skala 1:1.
-- **Asisten pengadaan** — draf pesanan otomatis dari reorder point, alur kirim/terima barang.
+- **Asisten pengadaan** — draf pesanan otomatis dari reorder point, alur kirim/terima barang, ekspor WhatsApp/XLSX/PDF berkop.
 - **Laporan xlsx / md / txt** — perubahan harga, margin, stok, log harga.
 
 ## Tech Stack
@@ -56,4 +61,7 @@ bun run dev
 
 Repositori source lengkap (**privat**) berisi dokumen **PRD v2.0** dan **Spesifikasi Desain Tag Harga v2.1** di folder `docs/`. Paket unduhan di repositori ini memuat source code aplikasi tanpa dokumen PRD.
 
-**Versi: v2.1** — PRD v2.0 + Spesifikasi Desain Tag Harga v2.1.
+**Versi: v2.2 — Liquid Glass Edition** (basis PRD v2.0 + Spesifikasi Desain Tag Harga v2.1).
+
+---
+*made by Fahri Pratama*
