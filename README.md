@@ -1,30 +1,39 @@
-# RevData — Download (v2.3 Windows Edition)
+# RevData — Download (v2.3.1 Windows Edition)
 
-Repositori ini berisi **paket unduhan RevData v2.3 — Windows Edition** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit, snapshot impor, dan mesin cetak tag harga.
+Repositori ini berisi **paket unduhan RevData v2.3.1 — Windows Edition** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit, snapshot impor, dan mesin cetak tag harga.
 
 > **Dari Ekspor Excel POS menjadi Database Modern — setiap harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-2.3.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.3/RevData-Setup-2.3.0.exe)
+- **Installer .exe (langsung):** [RevData-Setup-2.3.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.3.1/RevData-Setup-2.3.1.exe) (~127 MB)
 - **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/latest
 
 ### Source Code
-- **File ZIP (langsung):** [RevData-v2.3-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.3/RevData-v2.3-source.zip)
+- **File ZIP (langsung):** [RevData-v2.3.1-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.3.1/RevData-v2.3.1-source.zip)
 
 ## Cara Install Aplikasi Windows
 
-1. Unduh **RevData-Setup-2.3.0.exe**
-2. Jalankan — ikuti wizard berbahasa Indonesia (sambutan → pilih folder → install)
-3. Buka **RevData** dari shortcut Desktop atau Start Menu
+1. Unduh **RevData-Setup-2.3.1.exe**
+2. Jalankan — ikuti wizard berbahasa Indonesia: **sambutan bermerek → perjanjian lisensi → pilih folder → pemasangan**
+3. Pada halaman penyelesaian, centang **"Jalankan RevData sekarang"**
 4. Pemakaian pertama: wizard **onboarding 4 langkah** — identitas toko → sumber data → impor Excel → atur margin
 
 > Catatan: bila Windows SmartScreen muncul peringatan, klik **More info → Run anyway** (installer belum ditandatangani digital). Data tersimpan lokal di `%APPDATA%\RevData` — uninstall tidak menghapus data Anda.
 
-## Fitur Ringkas (v2.3)
+## Catatan v2.3.1 — Perbaikan Installer & Startup
 
-- **Aplikasi Windows utuh** — installer `.exe` NSIS berbahasa Indonesia (halaman sambutan, pilih folder instalasi, shortcut desktop + Start Menu, uninstaller, entri Add/Remove Programs), database SQLite otomatis, satu instance, port lokal acak.
+- **Perbaikan kritis:** aplikasi sekarang dapat dijalankan dengan benar (bug pada proses utama Electron sebelumnya membuat jendela tidak pernah tampil).
+- **Sesi pemasangan profesional:** bilah sisi bermerek RevData, halaman **perjanjian lisensi** berbahasa Indonesia (kotak persetujuan wajib), teks sambutan kustom, halaman penyelesaian dengan opsi jalankan aplikasi.
+- **Splash startup bermerek:** animasi logo + cincin VSync + status progres ("Menyiapkan basis data → Memulai server lokal → Menyambung antarmuka") dengan transisi memudar mulus ke jendela utama.
+- **Startup lebih tangguh:** identitas taskbar Windows benar (`AppUserModelId`), anti layar kosong pada GPU lawas (hardware acceleration dimatikan dengan aman), coba ulang otomatis bila antarmuka gagal dimuat, dialog galat yang jelas alih-alih crash senyap.
+- **Installer lebih ramping:** mesin Prisma non-Windows dibuang dari paket (133 → 127 MB) tanpa mengorbankan fungsi apa pun.
+- **Uninstaller lebih baik:** menawarkan penghapusan data usaha (`%APPDATA%\RevData`) — pilihan di tangan Anda.
+
+## Fitur Ringkas
+
+- **Aplikasi Windows utuh** — installer `.exe` NSIS berbahasa Indonesia (sambutan, lisensi, pilih folder, shortcut desktop + Start Menu, uninstaller, entri Add/Remove Programs), database SQLite otomatis, satu instance, port lokal acak.
 - **Mode Malam** — toggle bulan/matahari di topbar; seluruh modul, kartu kaca, grafik SVG, tabel, dan pil status ikut beradaptasi. Default mengikuti tema sistem Windows.
 - **Splash loading "made by Fahri Pratama"** — medali cincin VSync berputar + animasi logo, **persentase memuat real-time 0–100%**, hint "klik untuk lewati", sadar tema.
 - **Palet "Safir Tenang"** — dashboard berkelas tanpa warna-warni: tangga biru monokrom untuk grafik perbandingan, warna semantik hanya untuk status (hijau lolos, merah di bawah margin).
@@ -64,8 +73,16 @@ bun run dev
 ## Membangun Ulang Installer Windows
 
 ```bash
+# Build penuh (semua tahap)
 bash scripts/build-windows.sh
-# output: desktop/dist/RevData-Setup-2.3.0.exe
+
+# Atau per tahap (memudahkan diagnosis):
+bash scripts/build-windows.sh prepare   # prisma + next build standalone
+bash scripts/build-windows.sh assets    # db kosong + ikon + bitmap installer
+bash scripts/build-windows.sh pack      # electron-builder → win-unpacked
+bash scripts/build-windows.sh nsis      # installer NSIS branded
+
+# output: desktop/dist/RevData-Setup-2.3.1.exe
 ```
 
 ---
