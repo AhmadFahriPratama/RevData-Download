@@ -1,26 +1,35 @@
-# RevData — Download (v2.4.0 Windows Edition)
+# RevData — Download (v2.4.1 Warisan Karamel)
 
-Repositori ini berisi **paket unduhan RevData v2.4.0 — Windows Edition** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit tiga lapis, snapshot impor, dan mesin cetak tag harga.
+Repositori ini berisi **paket unduhan RevData v2.4.1 — Warisan Karamel** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit tiga lapis, snapshot impor, dan mesin cetak tag harga.
 
 > **Dari Ekspor Excel POS menjadi Database Modern — setiap harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-2.4.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.0/RevData-Setup-2.4.0.exe) (~127 MB)
+- **Installer .exe (langsung):** [RevData-Setup-2.4.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.1/RevData-Setup-2.4.1.exe) (~127 MB)
 - **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/latest
 
 ### Source Code
-- **File ZIP (langsung):** [RevData-v2.4.0-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.0/RevData-v2.4.0-source.zip)
+- **File ZIP (langsung):** [RevData-v2.4.1-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.1/RevData-v2.4.1-source.zip)
 
 ## Cara Install Aplikasi Windows
 
-1. Unduh **RevData-Setup-2.4.0.exe**
+1. Unduh **RevData-Setup-2.4.1.exe**
 2. Jalankan — ikuti wizard berbahasa Indonesia: **sambutan bermerek → perjanjian lisensi → pilih folder → pemasangan**
 3. Pada halaman penyelesaian, centang **"Jalankan RevData sekarang"**
 4. Pemakaian pertama: wizard **onboarding 4 langkah** — identitas toko → **mode penjualan & level harga** → impor Excel (**barang pak terdeteksi otomatis**) → margin per jenis & rentang
 
 > Catatan: bila Windows SmartScreen muncul peringatan, klik **More info → Run anyway** (installer belum ditandatangani digital). Data tersimpan lokal di `%APPDATA%\RevData` — uninstall tidak menghapus data Anda.
+
+## Catatan v2.4.1 — Warisan Karamel & Startup Anti-Gagal
+
+- **Palet baru "Warisan Karamel"** — seluruh antarmuka kini **oren · cokelat · putih**: aksen karamel oren `#C2410C`, teks cokelat kopi, kartu putih gading; mode malam memakai cokelat gelap dengan oren menyala `#EA580C`. Termasuk grafik, chip kategori tag, splash, ikon aplikasi (.ico), dan branding wizard pemasangan.
+- **Perbaikan kritis: aplikasi kini pasti bisa dibuka** — akar masalah ditemukan: symlink `@prisma/client-<hash>` hasil pelacakan berkas Next.js menjadi mati di Windows sehingga server lokal gagal boot saat aplikasi dijalankan. Kini symlink disalin sebagai berkas sungguhan (dereference) + pemeriksaan ganda otomatis saat build.
+- **Diagnostik startup penuh** — log bergulir tersimpan di `%APPDATA%\RevData\logs\revdata.log`; bila terjadi galat, dialog galat menawarkan tombol **Buka folder log** dan menampilkan cuplikan penyebab.
+- **Satu instance terkunci** — membuka RevData dua kali tidak lagi berisiko konflik kunci database SQLite.
+- **Installer makin tangguh** — otomatis mematikan RevData yang sedang berjalan sebelum memasang, **verifikasi berkas inti pasca-salin** (exe / server / database / mesin Prisma Windows) dengan pesan jelas bila antivirus memblokir.
+- Versi sebelumnya: lihat riwayat [releases](https://github.com/AhmadFahriPratama/RevData-Download/releases).
 
 ## Catatan v2.4.0 — Sistem Harga Lengkap & Barang Pak
 
@@ -48,7 +57,7 @@ Repositori ini berisi **paket unduhan RevData v2.4.0 — Windows Edition** — *
 - **Mode Penjualan** — satu harga / level / rentang / jumlah, menyatu ke seluruh modul (harga, produk, label).
 - **Mode Malam** — toggle bulan/matahari di topbar; seluruh modul, kartu kaca, grafik SVG, tabel, dan pil status ikut beradaptasi. Default mengikuti tema sistem Windows.
 - **Splash loading "made by Fahri Pratama"** — medali cincin VSync berputar + animasi logo, **persentase memuat real-time 0–100%**, hint "klik untuk lewati", sadar tema.
-- **Palet "Safir Tenang"** — dashboard berkelas tanpa warna-warni: tangga biru monokrom untuk grafik perbandingan, warna semantik hanya untuk status (hijau lolos, merah di bawah margin).
+- **Palet "Warisan Karamel"** — dashboard berkelas tanpa warna-warni: tangga karamel monokrom untuk grafik perbandingan, warna semantik hanya untuk status (hijau lolos, merah di bawah margin).
 - **Mode Pribadi (tutup saldo)** — satu klik ikon mata menyembunyikan seluruh nilai uang/saldo menjadi `Rp ••••••` agar tidak terbaca khalayak umum; bertahan antar sesi.
 - **Grafik dimaksimalkan** — margin mingguan 3 seri interaktif dengan grid, garis rata-rata, inspektur hover; donat komposisi nilai stok; bar top produk; ring kepatuhan aturan margin.
 - **Pengorderan ditingkatkan** — tab Draf/Riwayat berhitung, pencarian, medali pemasok, kesehatan stok berwarna.
@@ -94,7 +103,7 @@ bash scripts/build-windows.sh assets    # db kosong + ikon + bitmap installer
 bash scripts/build-windows.sh pack      # electron-builder → win-unpacked
 bash scripts/build-windows.sh nsis      # installer NSIS branded
 
-# output: desktop/dist/RevData-Setup-2.4.0.exe
+# output: desktop/dist/RevData-Setup-2.4.1.exe
 ```
 
 ---
