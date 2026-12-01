@@ -1,26 +1,36 @@
-# RevData — Download (v2.4.1 Warisan Karamel)
+# RevData — Download (v2.5.0 — Perbaikan Final Startup)
 
-Repositori ini berisi **paket unduhan RevData v2.4.1 — Warisan Karamel** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit tiga lapis, snapshot impor, dan mesin cetak tag harga.
+Repositori ini berisi **paket unduhan RevData v2.5.0 — Perbaikan Final Startup** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan mesin profit tiga lapis, snapshot impor, dan mesin cetak tag harga.
 
 > **Dari Ekspor Excel POS menjadi Database Modern — setiap harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-2.4.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.1/RevData-Setup-2.4.1.exe) (~127 MB)
+- **Installer .exe (langsung):** [RevData-Setup-2.5.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.5.0/RevData-Setup-2.5.0.exe) (~127 MB)
 - **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/latest
 
 ### Source Code
-- **File ZIP (langsung):** [RevData-v2.4.1-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.4.1/RevData-v2.4.1-source.zip)
+- **File ZIP (langsung):** [RevData-v2.5.0-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.5.0/RevData-v2.5.0-source.zip)
 
 ## Cara Install Aplikasi Windows
 
-1. Unduh **RevData-Setup-2.4.1.exe**
+1. Unduh **RevData-Setup-2.5.0.exe**
 2. Jalankan — ikuti wizard berbahasa Indonesia: **sambutan bermerek → perjanjian lisensi → pilih folder → pemasangan**
 3. Pada halaman penyelesaian, centang **"Jalankan RevData sekarang"**
 4. Pemakaian pertama: wizard **onboarding 4 langkah** — identitas toko → **mode penjualan & level harga** → impor Excel (**barang pak terdeteksi otomatis**) → margin per jenis & rentang
 
 > Catatan: bila Windows SmartScreen muncul peringatan, klik **More info → Run anyway** (installer belum ditandatangani digital). Data tersimpan lokal di `%APPDATA%\RevData` — uninstall tidak menghapus data Anda.
+
+## Catatan v2.5.0 — Perbaikan Final: Aplikasi Selalu Terbuka
+
+Masalah **"stuck di Menyambung antarmuka…"** saat membuka aplikasi telah ditemukan dan diperbaiki tuntas:
+
+- **Akar masalah** — pengguna yang memperbarui aplikasi membawa database buatan versi lama; server menunggu endpoint yang membaca tabel baru yang belum ada di database lama → respons 500 terus-menerus → splash menggantung 90 detik lalu gagal.
+- **Jendela utama selalu terbuka** — kesehatan server kini diukur lewat `/api/kesehatan` yang tidak menyentuh database, sehingga splash tidak pernah menggantung karena kondisi database.
+- **Database lama di-upgrade otomatis** — saat aplikasi dibuka, skema database diperiksa; bila dibuat versi lama: **salinan cadangan berstempel** dibuat dulu (maks 5 disimpan), lalu tabel & kolom baru ditambahkan (`CREATE TABLE IF NOT EXISTS` + `ALTER ADD COLUMN` + isian nilai waktu untuk baris lama + indeks) — **data produk/harga tetap utuh 100%**.
+- **Layar pemulihan di dalam aplikasi** — bila database tetap bermasalah (mis. terkunci antivirus), tampil layar berbahasa Indonesia dengan tombol **"Perbaiki & Coba Lagi"** yang menjalankan cek server → cek skema → perbaiki → verifikasi.
+- Timeout tunggu server dipangkas 90 s → 45 s dengan pesan galat yang menampilkan cuplikan penyebab.
 
 ## Catatan v2.4.1 — Warisan Karamel & Startup Anti-Gagal
 
