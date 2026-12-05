@@ -1,57 +1,65 @@
-# RevData — Download (v2.9.0 — Maximum Polish)
+# RevData — Download (v3.0.0 — Monster Update: Backup iPos)
 
-Repositori ini berisi **paket unduhan RevData v2.9.0** — **aplikasi Windows utuh (.exe)** yang mengubah ekspor Excel dari POS populer Indonesia (iPos, Ketoko, Moka, Olsera, Qasir, Majoo, Pawoon, Kasir Pintar) menjadi **database harga modern** berbasis SQLite/Prisma — dengan mesin profit tiga lapis, snapshot impor, mesin cetak tag harga adaptif, pemesanan pemasok, dan konsol audit data.
+Repositori ini berisi **paket unduhan RevData v3.0.0** — **aplikasi Windows utuh (.exe)** yang kini dapat mengimpor **file backup resmi iPos (.i5bu)** — database utama iPos itu sendiri, bukan lagi sekadar ekspor Excel — menjadi **database harga modern** berbasis SQLite/Prisma, lengkap dengan riwayat harga beli, riwayat aktivitas per pengguna, directory pemasok kaya, mesin profit tiga lapis, snapshot impor, mesin cetak tag harga adaptif, pemesanan, dan konsol audit data.
 
-> **Dari Ekspor Excel POS menjadi Database Modern — setiap harga terpantau marginnya, setiap label rak selalu akurat.**
+> **Dari Backup iPos menjadi Database Modern — seluruh isi backup bisa berfungsi, tidak ada data yang diperlakukan sepihak.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-2.9.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.9.0/RevData-Setup-2.9.0.exe) (±114 MB — lebih ramping dari versi sebelumnya)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/latest
+- **Installer .exe (langsung):** [RevData-Setup-3.0.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v3.0.0/RevData-Setup-3.0.0.exe) (±114 MB)
+- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v3.0.0
 
-### Source Code
-- **File ZIP (langsung):** [RevData-v2.9.0-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v2.9.0/RevData-v2.9.0-source.zip)
-- **Repo source (privat):** https://github.com/AhmadFahriPratama/RevData
+### Source code
+- [RevData-3.0.0-source.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v3.0.0/RevData-3.0.0-source.zip) (±2,3 MB)
 
-## Cara Install Aplikasi Windows
+## Apa Baru di v3.0.0 — Monster Update
 
-1. Unduh **RevData-Setup-2.9.0.exe**
-2. Jalankan — ikuti wizard berbahasa Indonesia: **sambutan bermerek → perjanjian lisensi → pilih folder → pemasangan**
-3. Pada halaman penyelesaian, centang **"Jalankan RevData sekarang"**
-4. Pemakaian pertama: wizard **onboarding 4 langkah** — identitas toko → sumber data & level harga → impor Excel (barang pak & barcode kedua terdeteksi otomatis) → margin per jenis dengan **saran otomatis dari file Anda sendiri**
+### Backup iPos = Sumber Data Utama
+- Impor file **.i5bu** langsung (backup database iPos — PostgreSQL custom dump). Parser TypeScript murni: **104 tabel, 28.318 baris dibaca < 1 detik**, tanpa binari tambahan, **dibaca 100% lokal** (tidak ada data dikirim keluar).
+- Jalur Excel tetap tersedia sebagai pilihan kedua.
 
-> Catatan: bila Windows SmartScreen muncul peringatan, klik **More info → Run anyway** (installer belum ditandatangani digital). Data tersimpan lokal di `%APPDATA%\RevData` — uninstall tidak menghapus data Anda. **Upgrade dari v2.7/v2.8: instal saja di atasnya — data aman dan skema otomatis diperbarui.**
+### 3 Modul Baru
+| Modul | Isi |
+|---|---|
+| **Riwayat Beli** | Buku besar harga pokok dari invoice pembelian iPos: timeline harga per produk, pembanding harga antar pemasok (chip termurah + selisih %), deteksi kenaikan harga ≥ 5% → saran label baru. |
+| **Aktivitas** | Riwayat peristiwa per pengguna dari log iPos (Tambah/Edit/Hapus produk & pemasok, transaksi, login) + sinyal keamanan (percobaan password salah). Kartu produk menampilkan *terakhir diubah oleh siapa, di komputer mana*. |
+| **Pemasok** | Directory pemasok kaya: kontak, rekening & termin, jumlah produk per pemasok, total beli kumulatif, tanggal beli terakhir. |
 
-## Yang Baru di v2.9.0 — Maximum Polish
+### Data yang Kini Hidup dari Backup
+- Produk: lokasi rak, konsinyasi, keterangan, barcode native iPos (EC-/PK-), barcode EAN, kemasan PAK/DUS dengan barcode kedua.
+- 6 level harga dengan nama otomatis dari grup pelanggan iPos (Umum, Bronze, Silver, Gold) — dapat diedit saat impor.
+- Tier harga grosir (quantity break) otomatis dari harga jumlah iPos.
+- Profil toko otomatis (nama, alamat, WhatsApp) dari konfigurasi iPos.
+- Margin per jenis produk di-default-kan otomatis dari rata-rata margin nyata data.
 
-### Aplikasi Lebih Ringan, Terasa Lebih Cepat
-- Installer turun ke **±114 MB** (dari 127 MB) walau fitur bertambah — paket mati dibuang.
-- Splash lebih ramping (±3,3 detik, tetap bisa diklik-lewati) + splash desktop simetris.
-- Dashboard memproses data **satu pass** (payload 4 KB); polling identitas tak lagi membawa logo 2 MB.
-- Impor Excel kini **transaksional penuh** — gagal di tengah = database tak berubah; file identik tak diimpor ulang; produk manual dilindungi.
+### Wizard Impor 4 Langkah
+Pilih file → **Preview lengkap** (produk/harga/pemasok/riwayat/aktivitas/penjualan + daftar jujur tabel kosong per kelompok) → **Konfirmasi** (mode Gabung/Ganti, nama level) → **Progress & hasil** (snapshot otomatis, impor ulang = tanpa duplikasi).
 
-### Audit Data Jadi Konsol Perbaikan
-- **22 jenis pemeriksaan** (5 baru: margin menggantung, harga jual nol, pemasok tak terdaftar, barcode internal usang, tabrakan barcode kemasan).
-- **Tombol perbaikan langsung**: buat barcode internal, terapkan saran harga, daftarkan pemasok, bersihkan data yatim, nolkan stok, uji ulang — per produk atau massal dengan konfirmasi.
-- Skor kesehatan kini dihitung dari data penuh — jujur, tidak "terlihat terlalu sehat".
+### Kejujuran Data
+Penjualan kasir yang tidak tersinkron dan 60 tabel kosong (pembayaran, kas, promo, serial, dll.) **dilaporkan transparan** di wizard — RevData tidak mengimpor yang tidak ada, dan tidak mengada-ada.
 
-### Laporan Maksimal — 9 Jenis × 4 Format
-- Baru: **Temuan Audit, Antrean Label, Pengadaan, Tren Margin Mingguan, Pemasok**.
-- Semua bisa **XLSX / Markdown / TXT / PDF**; angka Excel kini **benar-benar numerik** (bisa SUM & sort); periode kustom tanggal; kop toko konsisten di semua format.
-
-### Cetak Tag Harga Lebih Lancar & Jelas
-- **Cetak senyap tanpa dialog** ke printer pilihan (aplikasi desktop) + fallback dialog selalu tersedia.
-- **Kekuatan tinta Normal/Tebal** untuk printer termal 58 mm; strip uji tetap tersedia.
-- Template kustom kini **bisa diedit** langsung; filter **Hanya Barcode-EAN** (dengan pengecualian EC-/PK-) tetap lengkap.
-
-### Semua Fitur Sinkron Satu Sama Lain
-- Aksi di satu modul langsung menyegarkan modul lain; mengubah aturan margin otomatis menguji ulang semua harga.
-- Penerimaan barang atomik + jejak aktivitas; rename pemasok ikut merapikan produk; draf pesanan otomatis menangkap barang yang baru turun di bawah batas stok.
-
-### UI/UX Dirapikan Total (Neobrutalism Cokelat-Krem)
-- Satu sistem tombol/input/kartu di semua modul, terang & malam konsisten, tabel lebar bisa digeser di layar kecil, kontras teks lebih tinggi, sapaan & avatar mengikuti nama toko Anda.
+### UI/UX Diterbikan
+Navigasi 11 modul bergrup (RINGKASAN · KATALOG · RIWAYAT · OPERASIONAL · KUALITAS DATA), pill inti + menu Lainnya, mode malam, responsif 390px, Mode Pribadi.
 
 ---
 
-**Dikembangkan oleh Fahri Pratama · Balrev Dev** — masukan & laporan bug silakan lewat kontak pribadi.
+## Cara Pakai (3 langkah)
+1. Buka iPos → menu **Backup** → buat backup (file `.i5bu`).
+2. Buka RevData → **Beranda → Backup iPos** → pilih file → Analisa → Impor.
+3. Semua modul terisi otomatis: Produk, Harga, Riwayat Beli, Aktivitas, Pemasok, Label, Audit, Laporan.
+
+> Privasi: file backup dibaca sepenuhnya di komputer Anda. Tidak ada data yang dikirim ke internet. Password user di backup **dibuang saat parsing** dan tidak pernah tersimpan.
+
+---
+
+## Fitur Inti (v2.9.0 tetap)
+- Mesin profit tiga lapis: level harga → rentang per jenis → margin per jenis.
+- Uji harga otomatis + antrean cetak label + preset tag 48×25 s.d. 50×75 + kemasan multi-baris.
+- Pemesanan pemasok dari reorder point + barcode internal EC-/PK- scan-aware.
+- Audit data: 11+ cek (barcode, margin, tangga grosir, duplikat, data yatim, dsb).
+- Snapshot impor: setiap perubahan harga/stok terlacak per versi.
+
+---
+
+**Balrev Dev** · Repo privat: github.com/AhmadFahriPratama/RevData
