@@ -1,53 +1,49 @@
-# RevData — Download (v5.1.0 — Audit Cetak Total: Kertas Kosong Tuntas)
+# RevData — Download (v5.2.0 — Mode Teks Pasti Mencetak)
 
-Repositori ini berisi **paket unduhan RevData v5.1.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.1.0 adalah **hasil audit menyeluruh jalur cetak tag harga**: printer iWare/POS-58 murah yang tetap mencetak **kertas kosong** kini punya dua format perintah, tombol diagnosa 2 klik, dan kualitas cetak yang lebih tajam.
+Repositori ini berisi **paket unduhan RevData v5.2.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.2.0 melanjutkan audit cetak iWare yang tetap kertas kosong: kini ada **empat format perintah termal** — termasuk **Mode Teks gaya struk yang DIJAMIN tercetak di semua printer termal**, persis mekanisme yang membuat cetak bawaan iPos selalu berhasil.
 
 > **Dari Backup iPos menjadi Database Modern — dibuka satu password, semua harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-5.1.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.1.0/RevData-Setup-5.1.0.exe) (±110 MB)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.1.0
+- **Installer .exe (langsung):** [RevData-Setup-5.2.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.2.0/RevData-Setup-5.2.0.exe) (±110 MB)
+- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.2.0
 
 ### Source code
-- [RevData-source-v5.1.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.1.0/RevData-source-v5.1.0.zip) (±3,2 MB)
+- [RevData-source-v5.2.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.2.0/RevData-source-v5.2.0.zip) (±3,5 MB)
 
-## Apa Baru di v5.1.0 — Audit Cetak Total
+## Apa Baru di v5.2.0 — Empat Format Termal + Mode Teks
 
-### 1. Dua Format Perintah Termal — Kertas Kosong Tuntas
-- **Hasil audit:** paket cetak lama (raster `GS v 0`) strukturnya benar — tetapi **firmware printer termal murah (keluarga Xprinter/iWare) banyak yang tidak mengenalnya**: byte raster dilahap sebagai perintah tak dikenal, hanya feed akhir dieksekusi → kertas kosong keluar tanpa isi.
-- **Solusi:** panel Cetak kini punya **Format termal**:
-  - **Raster modern (GS v 0)** — bawaan, untuk printer yang mendukung raster.
-  - **Bit-image klasik (ESC *)** — format Epson orisinal yang didukung **hampir semua printer termal murah**, termasuk firmware tanpa raster.
-- Kertas kosong? Pilih **Bit-image klasik** lalu cetak lagi — pilihan tersimpan otomatis.
+### 1. Mode Teks — Jalur PASTI MENCETAK (gaya struk iPos)
+- Jika semua format gambar tidak dikenal firmware, **Mode Teks** adalah jalan terakhir yang selalu berhasil: tag disusun dari perintah teks native ESC/POS — **kategori, harga besar (ukuran ganda + tebal), nama produk, dan barcode DIRENDER FIRMWARE** via `GS k` (EAN-13/EAN-8) — persis mekanisme cetak struk yang membuat iPos bekerja sempurna di printer yang sama.
+- Tanpa raster, tanpa PDF, tanpa gambar: **tidak ada firmware termal yang tidak bisa mencetak teks**.
+- Pilih **"Mode Teks — struk (paling pasti)"** di panel Cetak bila kertas masih kosong dengan format lain.
 
-### 2. Tombol "Uji Termal ke Printer" — Diagnosis 2 Klik
-- Mengirim **strip uji 58 mm lewat jalur RAW sungguhan** dengan format aktif — tanpa perlu kertas tag.
-- Hasil cetak jelas = format cocok; kertas kosong = ganti format lalu uji lagi. Pesan uji membawa **jumlah byte terkirim** agar masalah mudah dilaporkan.
+### 2. Empat Format Termal di Panel Cetak
+- **Bit-image klasik (ESC *)** — *bawaan baru*: format Epson orisinal yang didukung hampir semua firmware termal murah.
+- **Grafik Xprinter (GS ( L)** — raster "graphics area" yang dipakai SDK resmi keluarga Xprinter/HPRT (keluarga OEM tempat iWare menempel).
+- **Raster modern (GS v 0)** — tersedia untuk printer yang mendukung.
+- **Mode Teks** — dijamin tercetak (lihat atas).
+- Format **tersimpan otomatis**; tekan **Uji Termal dengan Format Aktif** untuk mencari format yang cocok dalam beberapa klik — hasil tercetak = format yang tepat.
 
-### 3. Kualitas Cetak Naik — Supersample 2×
-- Tag di-render **2× resolusi kepala cetak** lalu diturunkan dengan rata-rata area (standar driver printer): **huruf lebih utuh, garis tipis tidak hilang, celah barcode tetap putih** — barcode lebih mudah discan.
-- Tag yang lebih sempit dari kepala cetak kini **terpusat otomatis** di kertas.
+### 3. Perbaikan Spesifikasi Fatal: ESC L → GS L
+- Temuan audit: perintah margin kiri lama mengirim `ESC L` — **di spesifikasi ESC/POS `ESC L` adalah "masuk mode halaman"** yang membuat semua data menumpuk di buffer tanpa pernah dicetak (gejala kertas kosong persis). Margin kini dikirim dengan `GS L` yang benar.
 
-### 4. Tidak Ada Lagi Strip Kosong Tanpa Penjelasan
-- Halaman yang ter-raster **nyaris tanpa tinta (< 0,3 %)** ditolak dengan pesan galat yang jelas — aplikasi tidak akan diam-diam mencetak kertas kosong.
+### 4. Bawaan Format Lama Tidak Diam-Diam Terpakai
+- Pengguna v5.1.0 yang tersimpan dengan format lama (raster — terbukti diabaikan firmware iWare) **otomatis dimigrasikan ke Bit-image** saat pertama kali membuka aplikasi.
 
 ---
+
+## Apa Baru di v5.1.0 — Audit Cetak Tahap Satu
+
+- **Dua format termal** (Raster GS v 0 / Bit-image ESC *) + tombol **Uji Termal** (strip uji 58 mm via jalur RAW, diagnosis 2 klik) + **kualitas cetak supersample 2×** (huruf utuh, garis tipis tidak hilang, celah barcode tetap putih) + guard strip kosong (< 0,3 % tinta ditolak dengan pesan jelas).
 
 ## Apa Baru di v5.0.1 — Cetak Pasti Keluar & Data Jujur
 
-### 1. Cetak Tag Harga — Jalur ESC/POS RAW
-- Printer termal murah yang *membisukan* job cetak kini menerima **byte ESC/POS mentah langsung** ke spooler Windows (datatype RAW, standar industri POS).
-- Bila driver menolak RAW, otomatis jatuh ke jalur PDF — selalu ada jalur yang bekerja.
-
-### 2. Barcode Korup iPos Direparasi Otomatis
-- Barcode sisa perhitungan gagal iPos seperti `20593745931NaN` **dipulihkan otomatis** saat impor (suffix `NaN`/`undefined` dibuang); audit **I-3** menerima barcode internal ECER iPos (numerik 9–14 digit).
-
-### 3. Umur Data Ditampilkan Jujur
-- Klaim "Database terkini" diganti strip **"Data iPos per <tanggal>**" di Beranda & Harga + pengingat impor ulang bila backup lebih baru tersedia.
-
----
+- **Cetak tag harga via ESC/POS RAW** (byte mentah datatype RAW ke spooler Windows — jalur yang tidak dibisukan driver murah) + fallback PDF otomatis.
+- **Barcode korup iPos direparasi otomatis** (suffix `NaN`/`undefined` dibuang saat impor; audit I-3 menerima barcode internal ECER 9–14 digit).
+- **Umur data ditampilkan jujur** ("Data iPos per <tanggal>" + pengingat impor ulang).
 
 ## Apa Baru di v5.0.0 — Password Aplikasi
 
@@ -64,7 +60,7 @@ Repositori ini berisi **paket unduhan RevData v5.1.0** — **aplikasi Windows ut
 - **Harga & Profit** — level harga 2–6 (nama diatur lewat Pengaturan), harga pak eksplisit per level, harga jumlah dengan margin per tier.
 - **Riwayat Beli + Pemasok** — timeline harga pokok, kartu stok FIFO, HPP aktual.
 - **Aktivitas** — log iPos: timeline, kasir (nota dipulihkan termasuk yang dihapus), opname, pengguna + matriks hak akses.
-- **Tag Harga** — 4 kategori barcode (EAN-13 / ECER-PAK / Gabungan / Tanpa Barcode), pratinjau 1:1, sejarah cetak, **dua format termal + uji printer langsung**.
+- **Tag Harga** — 4 kategori barcode (EAN-13 / ECER-PAK / Gabungan / Tanpa Barcode), pratinjau 1:1, sejarah cetak, **empat format termal + uji printer langsung + mode teks pasti-mencetak**.
 - **Audit Data** — 20 cek dalam 5 keluarga + ekspor CSV.
 - **Integritas** — 14 aturan anti-kecurangan, skor berlabel Aman→Kritis, dialog bukti.
 - **Laporan & Pemesanan** — ekspor, analitik, draf pesanan stok.
@@ -75,9 +71,15 @@ Repositori ini berisi **paket unduhan RevData v5.1.0** — **aplikasi Windows ut
 2. Buka RevData → **Beranda → Impor Backup iPos** → pilih file → Analisa → Impor.
 3. Semua modul terisi otomatis: Produk, Harga, Riwayat Beli, Aktivitas, Pemasok, Label, Audit, Laporan.
 
+## Panduan Cetak Tag Harga (printer iWare / POS-58 murah)
+1. Panel Cetak → pilih **Printer Tujuan** (printer termal Anda) → aktifkan **Cetak senyap**.
+2. Tekan **Uji Termal dengan Format Aktif** — kertas tercetak jelas = format cocok.
+3. Kertas kosong? Ganti **Format termal** (urutan coba: Bit-image → Grafik Xprinter → Raster) lalu uji lagi.
+4. Semua format gambar gagal? Pilih **Mode Teks — struk (paling pasti)** — dijamin tercetak di semua printer termal, gaya struk iPos (harga besar + barcode dirender printer).
+
 > Privasi: file backup dibaca sepenuhnya di komputer Anda. Tidak ada data yang dikirim ke internet. Password user di backup **dibuang saat parsing** dan tidak pernah tersimpan.
 
-> Pemutakhiran dari v5.0.0 / v4.x: cukup instal di atasnya — **data tetap utuh**. Pengaturan cetak lama tetap berlaku.
+> Pemutakhiran dari v5.0.x / v4.x: cukup instal di atasnya — **data tetap utuh**. Pengaturan cetak lama ikut dimigrasikan otomatis.
 
 ---
 
