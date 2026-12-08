@@ -1,56 +1,60 @@
-# RevData — Download (v5.0.1 — Cetak Thermal Pasti Keluar & Data Jujur)
+# RevData — Download (v5.1.0 — Audit Cetak Total: Kertas Kosong Tuntas)
 
-Repositori ini berisi **paket unduhan RevData v5.0.1** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.0.1 menuntaskan dua keluhan utama pengguna: **cetak tag harga yang tidak keluar kertas** pada printer termal murah, dan **angka yang terasa tidak sinkron dengan iPos**.
+Repositori ini berisi **paket unduhan RevData v5.1.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.1.0 adalah **hasil audit menyeluruh jalur cetak tag harga**: printer iWare/POS-58 murah yang tetap mencetak **kertas kosong** kini punya dua format perintah, tombol diagnosa 2 klik, dan kualitas cetak yang lebih tajam.
 
 > **Dari Backup iPos menjadi Database Modern — dibuka satu password, semua harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-5.0.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.0.1/RevData-Setup-5.0.1.exe) (±109 MB)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.0.1
+- **Installer .exe (langsung):** [RevData-Setup-5.1.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.1.0/RevData-Setup-5.1.0.exe) (±110 MB)
+- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.1.0
 
 ### Source code
-- [RevData-source-v5.0.1.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.0.1/RevData-source-v5.0.1.zip) (±3,1 MB)
+- [RevData-source-v5.1.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.1.0/RevData-source-v5.1.0.zip) (±3,2 MB)
+
+## Apa Baru di v5.1.0 — Audit Cetak Total
+
+### 1. Dua Format Perintah Termal — Kertas Kosong Tuntas
+- **Hasil audit:** paket cetak lama (raster `GS v 0`) strukturnya benar — tetapi **firmware printer termal murah (keluarga Xprinter/iWare) banyak yang tidak mengenalnya**: byte raster dilahap sebagai perintah tak dikenal, hanya feed akhir dieksekusi → kertas kosong keluar tanpa isi.
+- **Solusi:** panel Cetak kini punya **Format termal**:
+  - **Raster modern (GS v 0)** — bawaan, untuk printer yang mendukung raster.
+  - **Bit-image klasik (ESC *)** — format Epson orisinal yang didukung **hampir semua printer termal murah**, termasuk firmware tanpa raster.
+- Kertas kosong? Pilih **Bit-image klasik** lalu cetak lagi — pilihan tersimpan otomatis.
+
+### 2. Tombol "Uji Termal ke Printer" — Diagnosis 2 Klik
+- Mengirim **strip uji 58 mm lewat jalur RAW sungguhan** dengan format aktif — tanpa perlu kertas tag.
+- Hasil cetak jelas = format cocok; kertas kosong = ganti format lalu uji lagi. Pesan uji membawa **jumlah byte terkirim** agar masalah mudah dilaporkan.
+
+### 3. Kualitas Cetak Naik — Supersample 2×
+- Tag di-render **2× resolusi kepala cetak** lalu diturunkan dengan rata-rata area (standar driver printer): **huruf lebih utuh, garis tipis tidak hilang, celah barcode tetap putih** — barcode lebih mudah discan.
+- Tag yang lebih sempit dari kepala cetak kini **terpusat otomatis** di kertas.
+
+### 4. Tidak Ada Lagi Strip Kosong Tanpa Penjelasan
+- Halaman yang ter-raster **nyaris tanpa tinta (< 0,3 %)** ditolak dengan pesan galat yang jelas — aplikasi tidak akan diam-diam mencetak kertas kosong.
+
+---
 
 ## Apa Baru di v5.0.1 — Cetak Pasti Keluar & Data Jujur
 
-### 1. Cetak Tag Harga Diperbaiki Total — Jalur ESC/POS RAW
-- **Lama:** printer termal murah (POS-58 / X58BT / Xprinter) sering *membisukan* job cetak — spooler membuangnya **tanpa kertas dan tanpa galat**, padahal self-test printer normal.
-- **Kini:** RevData mengirim byte **ESC/POS mentah langsung ke spooler Windows** (datatype RAW, standar industri POS) — hasil cetak **identik dengan pratinjau PDF 1:1**, raster presisi 384 dot (POS-58) / 576 dot (POS-80).
-- **Punya jalur cadangan:** bila driver menolak RAW, cetak jatuh otomatis ke jalur PDF — *selalu* ada jalur yang bekerja.
-- Panel **Uji Cetak** baru di modul Tag: verifikasi printer tanpa perlu kertas tag sungguhan.
+### 1. Cetak Tag Harga — Jalur ESC/POS RAW
+- Printer termal murah yang *membisukan* job cetak kini menerima **byte ESC/POS mentah langsung** ke spooler Windows (datatype RAW, standar industri POS).
+- Bila driver menolak RAW, otomatis jatuh ke jalur PDF — selalu ada jalur yang bekerja.
 
 ### 2. Barcode Korup iPos Direparasi Otomatis
-- Backup iPos terkadang menyimpan barcode seperti `20593745931NaN` — sisa perhitungan check digit yang gagal di mesin iPos. Selama ini angka itu ikut terbawa sehingga barcode di RevData **berbeda dengan harapan**.
-- Kini bagian digit aslinya **dipulihkan otomatis** saat impor (suffix `NaN`/`undefined` dibuang), barcode lama yang korup diperbarui saat impor ulang, dan audit **I-3** menerima bentuk barcode internal ECER iPos (numerik 9–14 digit) sesuai kenyataan data.
+- Barcode sisa perhitungan gagal iPos seperti `20593745931NaN` **dipulihkan otomatis** saat impor (suffix `NaN`/`undefined` dibuang); audit **I-3** menerima barcode internal ECER iPos (numerik 9–14 digit).
 
-### 3. Umur Data Ditampilkan Jujur — Tidak Lagi "Terasa Tidak Sinkron"
-- Aplikasi tidak bisa tahu kondisi iPos *sekarang* — yang bisa dijamin hanyalah tanggal data backup terakhir yang diimpor.
-- Klaim "**Database terkini**" yang menyesatkan diganti strip "**Data iPos per <tanggal>**" di Beranda dan Harga + pengingat: *harga iPos berubah setelah tanggal itu? Impor ulang backup terbaru.*
+### 3. Umur Data Ditampilkan Jujur
+- Klaim "Database terkini" diganti strip **"Data iPos per <tanggal>**" di Beranda & Harga + pengingat impor ulang bila backup lebih baru tersedia.
 
 ---
 
 ## Apa Baru di v5.0.0 — Password Aplikasi
 
-### 1. Satu Password Aplikasi
-- Saat pertama dibuka: **Buat Password Aplikasi** (minimal 8 karakter).
-- Setiap kali dibuka / dikunci: cukup masukkan password — **tanpa username, tanpa peran, tanpa pilihan mode**.
-- Password hanya tersimpan sebagai **hash scrypt** di komputer Anda — teks aslinya tidak pernah disimpan.
-- Salah password 5 kali → aplikasi terkunci 5 menit (anti coba-coba).
-- Tombol **Kunci Aplikasi** di sidebar: kembali ke layar password tanpa menutup program.
-
-### 2. Password Bisa Diganti
-- **Pengaturan › Password Aplikasi** — masukkan password lama, isi yang baru.
-
-### 3. Lupa Password? Ada Jalur Pemulihan
-- Buat file bernama `reset-password.flag` di folder `%APPDATA%\RevData\data`, klik **Lupa password?** di layar password → password dihapus, buat yang baru saat aplikasi dibuka lagi.
-
-### 4. Modul Kasir Darurat Dilepas
-- Modul pencatatan penjualan darurat (v4.1.0) dihapus — aplikasi fokus sebagai **database harga, stok, dan audit**.
-
-### 5. Perbaikan Penting Sesi (bug v4.x)
-- Masalah **"Server merespons dengan status 401"** pada aplikasi terpasang diperbaiki dari akarnya: kunci sesi kini dibuat **stabil per-installasi** — API selalu merespons setelah masuk.
+- **Satu password aplikasi** menggantikan sistem akun pengguna & Mode Kasir Darurat — tanpa username, tanpa peran.
+- Password hanya tersimpan sebagai **hash scrypt**; salah 5 kali terkunci 5 menit.
+- **Pengaturan › Password Aplikasi** untuk ganti sandi; lupa password ada jalur pemulihan (`reset-password.flag`).
+- Perbaikan **"Server merespons dengan status 401"** pada aplikasi terpasang (kunci sesi stabil per-installasi).
 
 ---
 
@@ -60,7 +64,7 @@ Repositori ini berisi **paket unduhan RevData v5.0.1** — **aplikasi Windows ut
 - **Harga & Profit** — level harga 2–6 (nama diatur lewat Pengaturan), harga pak eksplisit per level, harga jumlah dengan margin per tier.
 - **Riwayat Beli + Pemasok** — timeline harga pokok, kartu stok FIFO, HPP aktual.
 - **Aktivitas** — log iPos: timeline, kasir (nota dipulihkan termasuk yang dihapus), opname, pengguna + matriks hak akses.
-- **Tag Harga** — 4 kategori barcode (EAN-13 / ECER-PAK / Gabungan / Tanpa Barcode), pratinjau 1:1, sejarah cetak, **cetak termal ESC/POS RAW pasti keluar kertas**.
+- **Tag Harga** — 4 kategori barcode (EAN-13 / ECER-PAK / Gabungan / Tanpa Barcode), pratinjau 1:1, sejarah cetak, **dua format termal + uji printer langsung**.
 - **Audit Data** — 20 cek dalam 5 keluarga + ekspor CSV.
 - **Integritas** — 14 aturan anti-kecurangan, skor berlabel Aman→Kritis, dialog bukti.
 - **Laporan & Pemesanan** — ekspor, analitik, draf pesanan stok.
@@ -73,7 +77,7 @@ Repositori ini berisi **paket unduhan RevData v5.0.1** — **aplikasi Windows ut
 
 > Privasi: file backup dibaca sepenuhnya di komputer Anda. Tidak ada data yang dikirim ke internet. Password user di backup **dibuang saat parsing** dan tidak pernah tersimpan.
 
-> Pemutakhiran dari v4.x / v5.0.0: cukup instal di atasnya — **data tetap utuh**. Pengguna v5.0.0 tidak perlu mengatur ulang password aplikasi.
+> Pemutakhiran dari v5.0.0 / v4.x: cukup instal di atasnya — **data tetap utuh**. Pengaturan cetak lama tetap berlaku.
 
 ---
 
