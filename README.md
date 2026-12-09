@@ -1,17 +1,36 @@
-# RevData — Download (v5.2.0 — Mode Teks Pasti Mencetak)
+# RevData — Download (v5.3.0 — Antrean Tahan Kertas & Data Historis)
 
-Repositori ini berisi **paket unduhan RevData v5.2.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.2.0 melanjutkan audit cetak iWare yang tetap kertas kosong: kini ada **empat format perintah termal** — termasuk **Mode Teks gaya struk yang DIJAMIN tercetak di semua printer termal**, persis mekanisme yang membuat cetak bawaan iPos selalu berhasil.
+Repositori ini berisi **paket unduhan RevData v5.3.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.3.0 membawa **Antrean Cetak Massal tahan-kertas** untuk pemakaian berat (3000+ tag: batch otomatis, penjaga spooler & rol, jeda/lanjut/hentikan) dan **modul baru Data Historis** — pelacakan penjualan & pembelian harian hasil agregasi latar belakang dengan progres nyata.
 
 > **Dari Backup iPos menjadi Database Modern — dibuka satu password, semua harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-5.2.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.2.0/RevData-Setup-5.2.0.exe) (±110 MB)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.2.0
+- **Installer .exe (langsung):** [RevData-Setup-5.3.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.0/RevData-Setup-5.3.0.exe) (±110 MB)
+- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.3.0
 
 ### Source code
-- [RevData-source-v5.2.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.2.0/RevData-source-v5.2.0.zip) (±3,5 MB)
+- [RevData-source-v5.3.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.0/RevData-source-v5.3.0.zip) (±3,5 MB)
+
+## Apa Baru di v5.3.0 — Antrean Cetak Tahan Kertas + Data Historis
+
+### 1. Antrean Cetak Massal — penjaga kertas (baru)
+- **Mesin antrean bertahap** — total tag dibelah batch kecil (bawaan 20 tag): PDF kecil per batch, memori terbatas, progres nyata, tahan-putus di tengah jalan.
+- **Penjaga spooler** — antrean printer Windows dipantau langsung: job RevData ber-flag kertas habis/jam/offline/pintu terbuka → **jeda otomatis** sampai printer siap, lanjut sendiri setelahnya.
+- **Penjaga rol** — estimasi label per rol (bawaan 700) + hitungan per printer: antrean berhenti **sebelum kertas putus**, lanjut setelah konfirmasi ganti rol.
+- **Kendali penuh di dialog cetak massal**: progres, kecepatan, ETA, byte terkirim vs tertulis, tombol **Jeda / Lanjutkan / Hentikan** + kartu peringatan kertas 3 aksi.
+- **Sejarah cetak jujur** — hanya tag yang benar-benar terkirim yang tercatat (bukti per produk).
+- **Pengaturan massal** (tag per batch, jeda antar batch, label per rol, ambang, cek spooler) tersimpan antar sesi.
+
+### 2. Data Historis — pelacak latar belakang (modul baru, grup Riwayat)
+- **Agregasi SQL penuh di latar belakang** — penjualan harian (qty/HPP/nota dari kartu stok KSR + omzet **aktual** dari detail nota kasir) dan pembelian harian dari riwayat beli; berjalan **otomatis pasca impor sukses** tanpa menahan impor.
+- **Progres nyata tersimpan database** (pengganti animasi palsu) — kartu sinkronisasi berprogres.
+- **KPI 30 hari, grafik omzet & qty harian, produk terlaris** dengan velocity + sisa hari stok (cover), **produk mati**, dan **timeline per produk**.
+- Database lama **di-upgrade otomatis** (skema v10: PenjualanHarian, PembelianHarian, TugasLatar).
+
+### 3. Perapian UI
+- Semua tampilan versi, jargon teknis, dan kalimat penjelas dihapus — UI kini hanya menampilkan label, data & status fungsional.
 
 ## Apa Baru di v5.2.0 — Empat Format Termal + Mode Teks
 
