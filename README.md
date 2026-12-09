@@ -1,17 +1,33 @@
-# RevData — Download (v5.3.0 — Antrean Tahan Kertas & Data Historis)
+# RevData — Download (v5.3.1 — Akar Masalah Cetak Kosong Ditemukan & Diperbaiki)
 
-Repositori ini berisi **paket unduhan RevData v5.3.0** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.3.0 membawa **Antrean Cetak Massal tahan-kertas** untuk pemakaian berat (3000+ tag: batch otomatis, penjaga spooler & rol, jeda/lanjut/hentikan) dan **modul baru Data Historis** — pelacakan penjualan & pembelian harian hasil agregasi latar belakang dengan progres nyata.
+Repositori ini berisi **paket unduhan RevData v5.3.1** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.3.1 menutup akar masalah cetak tag kosong berkat **emulator firmware ESC/POS** (bukti piksel per format): **fix fatal urutan byte GS ( L** (format Grafik kini benar-benar mencetak), **GS P** untuk band bit-image lintas-satuan firmware, dan **jalur kirim Port** yang menulis byte langsung ke USB/COM tanpa driver — jawaban untuk driver raster-GDI yang menelan RAW.
 
 > **Dari Backup iPos menjadi Database Modern — dibuka satu password, semua harga terpantau marginnya, setiap label rak selalu akurat.**
 
 ## Unduh
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-5.3.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.0/RevData-Setup-5.3.0.exe) (±110 MB)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.3.0
+- **Installer .exe (langsung):** [RevData-Setup-5.3.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.1/RevData-Setup-5.3.1.exe) (±110 MB)
+- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.3.1
 
 ### Source code
-- [RevData-source-v5.3.0.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.0/RevData-source-v5.3.0.zip) (±3,5 MB)
+- [RevData-source-v5.3.1.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.1/RevData-source-v5.3.1.zip) (±3,7 MB)
+
+## Apa Baru di v5.3.1 — Akar Masalah Cetak Kosong Ditemukan
+
+Investigasi kali ini memakai **emulator firmware ESC/POS** — interpreter spesifikasi Epson yang merender byte RevData menjadi piksel persis seperti printer, di 4 profil firmware — membandingkan dengan mekanisme struk iPos bawaan yang terbukti mencetak.
+
+### 1. FIX FATAL — Format Grafik (GS ( L) selalu kertas kosong
+- Perintah print dikirim dengan fn (50) **sebelum** m (48) — spesifikasi Epson mewajibkan m dulu; m≠48 → **perintah dilewati firmware** → grafik tersimpan tak pernah dicetak. Kini urutan benar; emulator membuktikan tinta 0.00 % → 12.55 %.
+
+### 2. FIX — Bit-image (ESC *) lintas satuan firmware
+- Spasi band kini dikunci 1 dot kepala via **GS P 203 203** — maju tepat 8 dot per band pada firmware satuan-Epson maupun satuan-dot (tinggi render identik di kedua profil).
+
+### 3. BARU — Jalur kirim Port (bypass driver raster-GDI)
+- Kertas kosong di SEMUA format + TEST 1 teks murni = driver raster-GDI menelan RAW. Kini ada toggle **Driver / Port** di panel Diagnostik: jalur **Port** menulis byte langsung ke USB/COM printer (kernel32 CreateFile) tanpa driver — jalur yang sama dengan self-test. Pilihan tersimpan, dipakai cetak nyata; jurnal mencatat DriverName + PortName printer.
+
+### 4. Perbaikan v5.3.0 (masih berlaku)
+- Antrean cetak massal tahan-kertas (batch kecil, penjaga spooler EnumJobs, penjaga rol, jeda/lanjut/hentikan, sejarah cetak jujur) + modul **Data Historis** (agregasi latar belakang: KPI 30 hari, grafik omzet/qty, terlaris + velocity, produk mati, timeline per produk).
 
 ## Apa Baru di v5.3.0 — Antrean Cetak Tahan Kertas + Data Historis
 
