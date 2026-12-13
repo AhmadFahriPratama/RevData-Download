@@ -1,121 +1,52 @@
-# RevData — Download (v5.3.1 — Akar Masalah Cetak Kosong Ditemukan & Diperbaiki)
+# RevData — Download (6.0.0 — Data Mastery & Mode Pencatatan Modern)
 
-Repositori ini berisi **paket unduhan RevData v5.3.1** — **aplikasi Windows utuh (.exe)** yang mengimpor **file backup resmi iPos (.i5bu)** menjadi **database harga modern** berbasis SQLite/Prisma. v5.3.1 menutup akar masalah cetak tag kosong berkat **emulator firmware ESC/POS** (bukti piksel per format): **fix fatal urutan byte GS ( L** (format Grafik kini benar-benar mencetak), **GS P** untuk band bit-image lintas-satuan firmware, dan **jalur kirim Port** yang menulis byte langsung ke USB/COM tanpa driver — jawaban untuk driver raster-GDI yang menelan RAW.
+Repositori publik ini khusus menyediakan **paket unduhan resmi aplikasi desktop RevData untuk Windows (.exe)**. Kode sumber pengembangan tersimpan terpisah pada repositori privat pengembang.
 
-> **Dari Backup iPos menjadi Database Modern — dibuka satu password, semua harga terpantau marginnya, setiap label rak selalu akurat.**
+> **Dari Backup iPos menjadi Database Modern + Pembukuan Harian Toko — analisis margin, audit kasir/opname, tag harga presisi, dan rekapan Excel akhir bulan dalam satu aplikasi.**
 
-## Unduh
+## Unduh Versi Terbaru (6.0.0)
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer .exe (langsung):** [RevData-Setup-5.3.1.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.1/RevData-Setup-5.3.1.exe) (±110 MB)
-- **GitHub Release:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v5.3.1
-
-### Source code
-- [RevData-source-v5.3.1.zip](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v5.3.1/RevData-source-v5.3.1.zip) (±3,7 MB)
-
-## Apa Baru di v5.3.1 — Akar Masalah Cetak Kosong Ditemukan
-
-Investigasi kali ini memakai **emulator firmware ESC/POS** — interpreter spesifikasi Epson yang merender byte RevData menjadi piksel persis seperti printer, di 4 profil firmware — membandingkan dengan mekanisme struk iPos bawaan yang terbukti mencetak.
-
-### 1. FIX FATAL — Format Grafik (GS ( L) selalu kertas kosong
-- Perintah print dikirim dengan fn (50) **sebelum** m (48) — spesifikasi Epson mewajibkan m dulu; m≠48 → **perintah dilewati firmware** → grafik tersimpan tak pernah dicetak. Kini urutan benar; emulator membuktikan tinta 0.00 % → 12.55 %.
-
-### 2. FIX — Bit-image (ESC *) lintas satuan firmware
-- Spasi band kini dikunci 1 dot kepala via **GS P 203 203** — maju tepat 8 dot per band pada firmware satuan-Epson maupun satuan-dot (tinggi render identik di kedua profil).
-
-### 3. BARU — Jalur kirim Port (bypass driver raster-GDI)
-- Kertas kosong di SEMUA format + TEST 1 teks murni = driver raster-GDI menelan RAW. Kini ada toggle **Driver / Port** di panel Diagnostik: jalur **Port** menulis byte langsung ke USB/COM printer (kernel32 CreateFile) tanpa driver — jalur yang sama dengan self-test. Pilihan tersimpan, dipakai cetak nyata; jurnal mencatat DriverName + PortName printer.
-
-### 4. Perbaikan v5.3.0 (masih berlaku)
-- Antrean cetak massal tahan-kertas (batch kecil, penjaga spooler EnumJobs, penjaga rol, jeda/lanjut/hentikan, sejarah cetak jujur) + modul **Data Historis** (agregasi latar belakang: KPI 30 hari, grafik omzet/qty, terlaris + velocity, produk mati, timeline per produk).
-
-## Apa Baru di v5.3.0 — Antrean Cetak Tahan Kertas + Data Historis
-
-### 1. Antrean Cetak Massal — penjaga kertas (baru)
-- **Mesin antrean bertahap** — total tag dibelah batch kecil (bawaan 20 tag): PDF kecil per batch, memori terbatas, progres nyata, tahan-putus di tengah jalan.
-- **Penjaga spooler** — antrean printer Windows dipantau langsung: job RevData ber-flag kertas habis/jam/offline/pintu terbuka → **jeda otomatis** sampai printer siap, lanjut sendiri setelahnya.
-- **Penjaga rol** — estimasi label per rol (bawaan 700) + hitungan per printer: antrean berhenti **sebelum kertas putus**, lanjut setelah konfirmasi ganti rol.
-- **Kendali penuh di dialog cetak massal**: progres, kecepatan, ETA, byte terkirim vs tertulis, tombol **Jeda / Lanjutkan / Hentikan** + kartu peringatan kertas 3 aksi.
-- **Sejarah cetak jujur** — hanya tag yang benar-benar terkirim yang tercatat (bukti per produk).
-- **Pengaturan massal** (tag per batch, jeda antar batch, label per rol, ambang, cek spooler) tersimpan antar sesi.
-
-### 2. Data Historis — pelacak latar belakang (modul baru, grup Riwayat)
-- **Agregasi SQL penuh di latar belakang** — penjualan harian (qty/HPP/nota dari kartu stok KSR + omzet **aktual** dari detail nota kasir) dan pembelian harian dari riwayat beli; berjalan **otomatis pasca impor sukses** tanpa menahan impor.
-- **Progres nyata tersimpan database** (pengganti animasi palsu) — kartu sinkronisasi berprogres.
-- **KPI 30 hari, grafik omzet & qty harian, produk terlaris** dengan velocity + sisa hari stok (cover), **produk mati**, dan **timeline per produk**.
-- Database lama **di-upgrade otomatis** (skema v10: PenjualanHarian, PembelianHarian, TugasLatar).
-
-### 3. Perapian UI
-- Semua tampilan versi, jargon teknis, dan kalimat penjelas dihapus — UI kini hanya menampilkan label, data & status fungsional.
-
-## Apa Baru di v5.2.0 — Empat Format Termal + Mode Teks
-
-### 1. Mode Teks — Jalur PASTI MENCETAK (gaya struk iPos)
-- Jika semua format gambar tidak dikenal firmware, **Mode Teks** adalah jalan terakhir yang selalu berhasil: tag disusun dari perintah teks native ESC/POS — **kategori, harga besar (ukuran ganda + tebal), nama produk, dan barcode DIRENDER FIRMWARE** via `GS k` (EAN-13/EAN-8) — persis mekanisme cetak struk yang membuat iPos bekerja sempurna di printer yang sama.
-- Tanpa raster, tanpa PDF, tanpa gambar: **tidak ada firmware termal yang tidak bisa mencetak teks**.
-- Pilih **"Mode Teks — struk (paling pasti)"** di panel Cetak bila kertas masih kosong dengan format lain.
-
-### 2. Empat Format Termal di Panel Cetak
-- **Bit-image klasik (ESC *)** — *bawaan baru*: format Epson orisinal yang didukung hampir semua firmware termal murah.
-- **Grafik Xprinter (GS ( L)** — raster "graphics area" yang dipakai SDK resmi keluarga Xprinter/HPRT (keluarga OEM tempat iWare menempel).
-- **Raster modern (GS v 0)** — tersedia untuk printer yang mendukung.
-- **Mode Teks** — dijamin tercetak (lihat atas).
-- Format **tersimpan otomatis**; tekan **Uji Termal dengan Format Aktif** untuk mencari format yang cocok dalam beberapa klik — hasil tercetak = format yang tepat.
-
-### 3. Perbaikan Spesifikasi Fatal: ESC L → GS L
-- Temuan audit: perintah margin kiri lama mengirim `ESC L` — **di spesifikasi ESC/POS `ESC L` adalah "masuk mode halaman"** yang membuat semua data menumpuk di buffer tanpa pernah dicetak (gejala kertas kosong persis). Margin kini dikirim dengan `GS L` yang benar.
-
-### 4. Bawaan Format Lama Tidak Diam-Diam Terpakai
-- Pengguna v5.1.0 yang tersimpan dengan format lama (raster — terbukti diabaikan firmware iWare) **otomatis dimigrasikan ke Bit-image** saat pertama kali membuka aplikasi.
+- **Installer Windows (.exe):** [RevData-Setup-6.0.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v6.0.0/RevData-Setup-6.0.0.exe) (±107 MB)
+- **Halaman Rilis GitHub:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v6.0.0
 
 ---
 
-## Apa Baru di v5.1.0 — Audit Cetak Tahap Satu
+## Apa Baru di 6.0.0 — Data Mastery & Mode Pencatatan Modern
 
-- **Dua format termal** (Raster GS v 0 / Bit-image ESC *) + tombol **Uji Termal** (strip uji 58 mm via jalur RAW, diagnosis 2 klik) + **kualitas cetak supersample 2×** (huruf utuh, garis tipis tidak hilang, celah barcode tetap putih) + guard strip kosong (< 0,3 % tinta ditolak dengan pesan jelas).
+### 1. Arsitektur 2 Mode: Mode Analisis Data ↔ Mode Pencatatan
+- Beralih mode kapan saja melalui **Mode Switcher** di bagian atas aplikasi:
+  - **Mode Analisis Data:** seluruh modul analitik iPos (*Beranda, Produk, Harga & Profit, Riwayat Beli, Data Historis, Aktivitas, Pemasok & Pelanggan, Tag Harga, Pemesanan, Audit Data, Integritas, Laporan*).
+  - **Mode Pencatatan Modern:** buku catatan operasional harian yang rapi (*tersimpan terpisah dan **aman dari re-impor backup .i5bu**)*:
+    1. **Ringkasan & Ekspor Bulanan:** pantauan cepat klaim/retur/kasbon terbuka dalam 1 bulan.
+    2. **Nota Beli vs Sistem:** tarik otomatis total faktur pembelian dari iPos vs total kertas nota fisik, lengkap dengan **sub-tabel rincian barang** (*barang kurang, lebih, salah hitung nota, pembulatan, harga beda*).
+    3. **Pencatatan Retur:** catat retur ke pemasok & dari pelanggan hingga tuntas.
+    4. **Setoran Kasir:** cocokkan setoran uang fisik & non-tunai/QRIS dengan sesi laci kasir iPos.
+    5. **Rusak, Expired & Pakai Sendiri:** hitung otomatis beban HPP modal beserta batch FEFO terkait.
+    6. **Biaya Operasional & Kasbon:** catat pengeluaran toko harian dan pelacakan kasbon karyawan.
+- **Ekspor Rekapan Bulanan Excel 7-Sheet:** unduh workbook .xlsx rapi siap arsip & audit tutup buku di akhir bulan.
 
-## Apa Baru di v5.0.1 — Cetak Pasti Keluar & Data Jujur
-
-- **Cetak tag harga via ESC/POS RAW** (byte mentah datatype RAW ke spooler Windows — jalur yang tidak dibisukan driver murah) + fallback PDF otomatis.
-- **Barcode korup iPos direparasi otomatis** (suffix `NaN`/`undefined` dibuang saat impor; audit I-3 menerima barcode internal ECER 9–14 digit).
-- **Umur data ditampilkan jujur** ("Data iPos per <tanggal>" + pengingat impor ulang).
-
-## Apa Baru di v5.0.0 — Password Aplikasi
-
-- **Satu password aplikasi** menggantikan sistem akun pengguna & Mode Kasir Darurat — tanpa username, tanpa peran.
-- Password hanya tersimpan sebagai **hash scrypt**; salah 5 kali terkunci 5 menit.
-- **Pengaturan › Password Aplikasi** untuk ganti sandi; lupa password ada jalur pemulihan (`reset-password.flag`).
-- Perbaikan **"Server merespons dengan status 401"** pada aplikasi terpasang (kunci sesi stabil per-installasi).
-
----
-
-## Fitur Inti (tetap)
-- **Impor backup iPos .i5bu** — parser TypeScript murni: 104 tabel dibaca < 1 detik, **100% lokal** (tidak ada data keluar).
-- **Produk** — katalog, stok, barcode (EAN-13, ECER-PK), barang pak/kemasan.
-- **Harga & Profit** — level harga 2–6 (nama diatur lewat Pengaturan), harga pak eksplisit per level, harga jumlah dengan margin per tier.
-- **Riwayat Beli + Pemasok** — timeline harga pokok, kartu stok FIFO, HPP aktual.
-- **Aktivitas** — log iPos: timeline, kasir (nota dipulihkan termasuk yang dihapus), opname, pengguna + matriks hak akses.
-- **Tag Harga** — 4 kategori barcode (EAN-13 / ECER-PAK / Gabungan / Tanpa Barcode), pratinjau 1:1, sejarah cetak, **empat format termal + uji printer langsung + mode teks pasti-mencetak**.
-- **Audit Data** — 20 cek dalam 5 keluarga + ekspor CSV.
-- **Integritas** — 14 aturan anti-kecurangan, skor berlabel Aman→Kritis, dialog bukti.
-- **Laporan & Pemesanan** — ekspor, analitik, draf pesanan stok.
-- **Tema Tinta-Kertas** — monokrom hitam-putih, Mode Terang & Gelap, loading kerangka.
-
-## Cara Pakai (3 langkah)
-1. Buka iPos → menu **Backup** → buat backup (file `.i5bu`).
-2. Buka RevData → **Beranda → Impor Backup iPos** → pilih file → Analisa → Impor.
-3. Semua modul terisi otomatis: Produk, Harga, Riwayat Beli, Aktivitas, Pemasok, Label, Audit, Laporan.
-
-## Panduan Cetak Tag Harga (printer iWare / POS-58 murah)
-1. Panel Cetak → pilih **Printer Tujuan** (printer termal Anda) → aktifkan **Cetak senyap**.
-2. Tekan **Uji Termal dengan Format Aktif** — kertas tercetak jelas = format cocok.
-3. Kertas kosong? Ganti **Format termal** (urutan coba: Bit-image → Grafik Xprinter → Raster) lalu uji lagi.
-4. Semua format gambar gagal? Pilih **Mode Teks — struk (paling pasti)** — dijamin tercetak di semua printer termal, gaya struk iPos (harga besar + barcode dirender printer).
-
-> Privasi: file backup dibaca sepenuhnya di komputer Anda. Tidak ada data yang dikirim ke internet. Password user di backup **dibuang saat parsing** dan tidak pernah tersimpan.
-
-> Pemutakhiran dari v5.0.x / v4.x: cukup instal di atasnya — **data tetap utuh**. Pengaturan cetak lama ikut dimigrasikan otomatis.
+### 2. Data Mastery Lintas-Tabel & Navigasi 360°
+- **Pencarian Global (Ctrl+K):** lompat cepat ke Produk, Pemasok, Pelanggan, Nota Kasir, PO iPos, atau Catatan Nota Beli.
+- **Harga & Profit:** perhitungan HPP komponen rakitan (**BOM Rakitan**), deteksi promo aktif yang menggerus margin, & kalkulasi margin efektif pasca-promo.
+- **Pemesanan & Pengadaan:** saran reorder otomatis memotong **PO terbuka iPos**, memberi saran **mutasi stok antar cabang** sebelum pesan ke vendor, *fulfillment rate* pemasok, serta pengingat potongan **Klaim Nota & Retur Terbuka**.
+- **Kasir, Pelanggan & Integritas (R22–R25):** rumus rekonsiliasi laci shift presisi, audit **Jurnal Akuntansi tak seimbang**, tab **Deposit Mitra** & **Komisi Sales**, linimasa **Jejak SKU 360°**, serta tombol 1-klik **Antrekan Tag Clearance** dari daftar FEFO & Dead Stock ke modul Tag Harga.
 
 ---
 
-**Balrev Dev** · Repo privat: github.com/AhmadFahriPratama/RevData
+## Riwayat Rilis Sebelumnya
+- **5.4.0:** Dukungan Native GDI PaperSize untuk printer termal iWare/POS-58, rekonsiliasi laci shift, pelanggan & piutang aging, promo otomatis pada Tag Harga, FEFO batch kedaluwarsa, stok multi-cabang, dan urutan lokasi rak.
+- **5.3.1:** Perbaikan emulator firmware ESC/POS (GS ( L / GS P), jalur Port langsung, antrean cetak tahan-kertas, dan modul Data Historis.
+
+---
+
+## Cara Pakai Singkat (3 Langkah)
+1. Instal dan jalankan **RevData-Setup-6.0.0.exe**, lalu pasang password aplikasi pertama kali.
+2. Dari menu **Beranda → Impor Backup iPos**, pilih file .i5bu toko Anda dan jalankan impor lokal (100% offline di PC Anda).
+3. Gunakan **Mode Analisis Data** untuk memantau margin, cetak label rak, audit kasir/opname, serta **Mode Pencatatan** untuk pembukuan selisih nota, retur, setoran kasir, susut barang, biaya operasional & ekspor Excel 7-sheet di akhir bulan.
+
+> **Privasi & Keamanan:** Seluruh proses baca .i5bu dan database SQLite berjalan **100% lokal di komputer Anda**. Pemutakhiran dari versi 5.x cukup instal langsung — data & catatan tersimpan aman.
+
+---
+
+**Balrev Dev** · Repository Source (Privat): github.com/AhmadFahriPratama/RevData
