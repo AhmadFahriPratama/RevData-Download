@@ -1,30 +1,25 @@
-# RevData — Download (v6.5.0 — Audit Mastery v16, Fitur F1–F5 & Jeda Kertas Habis)
+# RevData — Download (v6.6.0 — Cetak GDI Vektor Ala iPos & Upgrade Tag Harga)
 
 Repositori publik ini khusus menyediakan **paket unduhan resmi aplikasi desktop RevData untuk Windows (.exe)**. Kode sumber pengembangan tersimpan terpisah pada repositori privat pengembang.
 
-> **Dari Backup iPos menjadi Database Modern + Pembukuan Harian Toko — kustomisasi template tag harga per jenis dengan Code 128B & Undo/Redo, jeda antrean cetak otomatis saat kertas habis, analitik lintas-data `F1–F5`, serta rekapan Excel akhir bulan dalam satu aplikasi.**
+> **Dari Backup iPos menjadi Database Modern + Pembukuan Harian Toko — engine cetak Windows Native GDI Vektor ala iPos yang menuntaskan bug kertas putih termal, workspace Tag Harga lengkap (Scan Cepat `/`, Tata Letak Kertas, Riwayat & Starter Template), jeda otomatis kertas habis, analitik `F1–F5`, serta ekspor Excel bulanan dalam satu aplikasi.**
 
-## Unduh Versi Terbaru (v6.5.0)
+## Unduh Versi Terbaru (v6.6.0)
 
 ### Aplikasi Windows (direkomendasikan)
-- **Installer Windows (.exe):** [RevData-Setup-6.5.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v6.5.0/RevData-Setup-6.5.0.exe) (109.4 MB)
-- **SHA-256:** `25faa96a41b917dcdb2e1b332ea3790eca997ed4a9c4b0fbcd1627e9b54407fc`
-- **Halaman Rilis GitHub:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v6.5.0
+- **Installer Windows (.exe):** [RevData-Setup-6.6.0.exe](https://github.com/AhmadFahriPratama/RevData-Download/releases/download/v6.6.0/RevData-Setup-6.6.0.exe) (109.4 MB)
+- **SHA-256:** `92a4e7565c1fc9bb89fcff475fe4402ddd6f854171b1099162912da66c653083`
+- **Halaman Rilis GitHub:** https://github.com/AhmadFahriPratama/RevData-Download/releases/tag/v6.6.0
 
 ---
 
-## Apa Baru di v6.5.0
-- **Skema & Ekstraksi Backup iPos (`VERSI_SKEMA = 16`):** Penambahan model `AkunPerkiraanIpos` (`tbl_perkiraan`, `tbl_acc_sa`), `PotonganReturIpos` (`tbl_rb_hutang`, `tbl_rj_piutang`), serta pelacakan pelunasan konsinyasi `KonsinyasiIpos.terbayarKonsi` (`tbl_byrhutangkonsihd/dt`).
-- **Fitur Lintas-Data `F1–F5` (Total 25 Jenis Laporan Ekspor):**
-  - `F1` Rekap Arus Kas per Akun & Net Hutang/Piutang/Konsinyasi.
-  - `F2` Analisis *Keranjang & Bundling* (*Market Basket*) di Historis.
-  - `F3` *Promo Lift & ROI* serta *Radar Kenaikan Harga Beli* di Harga.
-  - `F4` Rekonsiliasi otomatis faktur iPos yang belum tercatat (*Auto-Match*) di Mode Pencatatan.
-  - `F5` Tambahan 2 laporan ekspor (`arus-kas-akun`, `keranjang-bundling`) sehingga tersedia 25 jenis ekspor XLSX/PDF/MD/TXT.
-- **Integritas `R26–R28` & Audit Akurat:** Penambahan 3 aturan integritas baru (`R26–R28`), perbaikan rumus markup `H-4` pada audit harga, dan pengurutan kronologis tren margin.
-- **Barcode `Code 128B` & Undo/Redo Studio Tag:** Barcode 1D `Code 128B` yang dapat langsung dipindai pada Pratinjau SVG dan PDF cetak, serta tumpukan Undo/Redo hingga 25 langkah (`Ctrl+Z` / `Ctrl+Y`) pada Editor Kustom.
-- **Perbaikan Alur Tag Harga & Jeda Otomatis Antrean Saat Kertas Habis:** Pemantauan status *spooler* Windows (`PAPEROUT` / `JOBINFO1` / `GetPrinter`) dan pemeriksaan *pre-flight* sebelum kirim ke printer untuk menjeda antrean cetak massal otomatis ketika kertas habis atau bermasalah, lengkap dengan tombol manual *Kertas Habis*, ulang batch terakhir, dan *Lanjut Tanpa Ganti*.
-- **Mode Pribadi & *Obsidian Minimalist*:** Penutupan nilai uang dengan Mode Pribadi di seluruh modul serta penyelarasan kartu/kontrol monokrom Obsidian.
+## Apa Baru di v6.6.0
+- **Engine Cetak Baru Windows Native GDI Vektor (`Ala iPos`):** Menggambar teks, bingkai, pill, serta barcode EAN-13 & Code 128B langsung dalam satuan milimeter melalui `System.Drawing.Graphics` (`GraphicsUnit.Millimeter`, `SingleBitPerPixelGridFit`), sekaligus upgrade fallback GDI ke `StretchDIBits` 1-bit monokrom dan pemilihan `PaperSize` native driver (`RawKind > 0`) agar driver termal 203 DPI (`iWare`, `POS-58`, `Xprinter`) tidak lagi mengeluarkan kertas putih kosong.
+- **Perbaikan Kritis Jembatan Desktop (`preload.cjs`):** Menyertakan `src/preload.cjs` ke konfigurasi `app.asar` desktop (`window.revdata` aktif penuh pada aplikasi hasil instalasi `.exe`), lengkap dengan deteksi spesifikasi driver & spooler live (`bacaInfoPrinterWindows` + `bacaStatusSpooler`) dan kalibrasi geser posisi `X/Y (-8..+8 mm)`.
+- **Perbaikan ESC/POS & Raster PDF:** Pemecahan blok `GS v 0` diturunkan menjadi `32` baris (aman buffer 2–4 KB), perataan horizontal disatukan ke piksel bitmap tanpa perintah `GS L`, dan raster roll PDF disesuaikan ke `203 DPI`.
+- **Peningkatan Halaman Tag Harga & Editor Template:**
+  - Bilah **Scan Barcode / SKU Cepat** lintas kategori (pintasan `/`), tombol **Edit Desain** 1-klik, dan dialog **Riwayat Cetak** (50 cetakan terakhir + *Pilih Ulang*).
+  - **Salinan kustom per produk** langsung di pita terpilih, pratinjau **Tata Letak Kertas** (strip roll 58/80 mm & grid lembar A4), ekspor batch **Unduh PDF**, filter pemilih produk `Stok > 0` & `Belum Dicetak`, diagnostik **TEST GDI VEKTOR**, serta **Starter Cepat** 1-klik per jenis template (`Produk/EAN`, `Per Pak/Ganda`, `Satuan/Teks`).
 
 ## Ringkasan Fitur Utama
 
@@ -32,9 +27,9 @@ Repositori publik ini khusus menyediakan **paket unduhan resmi aplikasi desktop 
 - **Mode Analisis Data** (`revdata.db`, `VERSI_SKEMA = 16`) dan **Mode Pencatatan Operasional** (`pencatatan.db`) memakai **dua file SQLite terpisah**.
 - Reset data, muat data demo, migrasi skema, maupun impor ulang backup `.i5bu` sama sekali **tidak pernah menimpa atau menghapus data pembukuan toko**.
 
-### 2. Pencetakan Tag Harga Termal Presisi & Tahan Kertas Habis (GDI & ESC/POS)
-- Pencocokan otomatis `PaperSize` native driver, jangkar horizontal mutlak `x = 0`, barcode 1D `Code 128B` & QR SVG/PDF, serta deteksi status *spooler* untuk **menjeda antrean otomatis saat kertas printer habis**.
-- Antrean terkategori barcode & kemasan untuk *Tag Produk*, *Tag Ganda (Ecer + Pak)*, dan *Label Teks*, dengan template independen per jenis serta Undo/Redo 25 langkah.
+### 2. Pencetakan Tag Harga Termal Presisi & Tahan Kertas Habis (GDI Vektor & ESC/POS)
+- Mesin cetak desktop 3 mode (**GDI Vektor Native ala iPos**, **GDI Gambar 1-Bit**, dan **ESC/POS RAW**), kalibrasi geser `X/Y`, pencocokan otomatis form driver termal, barcode 1D `Code 128B` & `EAN-13`, serta deteksi status *spooler* untuk **menjeda antrean otomatis saat kertas printer habis**.
+- Antrean terkategori barcode & kemasan untuk *Tag Produk*, *Tag Ganda (Ecer + Pak)*, dan *Label Teks*, dengan template independen, *Starter Cepat*, serta Undo/Redo 25 langkah.
 
 ### 3. Pembukuan Operasional & Audit Toko Menyeluruh
 - Pembukuan selisih nota pembelian (*Auto-Match* faktur iPos), retur barang, setoran kasir, susut/rusak, kas & biaya operasional, hingga ekspor Excel akhir bulan 7-sheet di **Mode Pencatatan**.
@@ -43,6 +38,7 @@ Repositori publik ini khusus menyediakan **paket unduhan resmi aplikasi desktop 
 ---
 
 ## Riwayat Rilis Sebelumnya
+- **v6.5.0:** Audit Mastery v16 (`tbl_perkiraan`, potong retur, konsinyasi), analitik lintas-data `F1–F5` (25 ekspor), integritas `R26–R28`, Code 128B, Undo/Redo, & jeda antrean otomatis saat kertas habis.
 - **v6.4.0:** Editor template tag independen per jenis (EAN-13, Per Pak, Label Teks), analitik 360° kasir/ABC-XYZ/BOM/promo/pelanggan/cabang/konsinyasi, serta 8 laporan ekspor baru.
 - **v6.3.0:** Tren margin dinamis lintas rentang, antrean tag terkategori, pemisahan opname beli vs fisik, desain ulang Audit, dan tema monokrom Obsidian.
 - **v6.2.0:** Rombakan menyeluruh UI/UX Minimalis Obsidian Dark, grafik *spline*, dan penyederhanaan elemen lintas halaman.
@@ -52,9 +48,9 @@ Repositori publik ini khusus menyediakan **paket unduhan resmi aplikasi desktop 
 ---
 
 ## Cara Pakai Singkat (3 Langkah)
-1. Instal dan jalankan **RevData-Setup-6.5.0.exe**, lalu pasang kata sandi aplikasi pertama kali.
+1. Instal dan jalankan **RevData-Setup-6.6.0.exe**, lalu pasang kata sandi aplikasi pertama kali.
 2. Dari menu **Beranda → Impor Backup iPos**, pilih file `.i5bu` toko Anda dan jalankan impor lokal (100% offline di PC Anda).
-3. Gunakan **Mode Analisis Data** untuk memantau margin, cetak label rak & antrean cetak tahan kertas habis, audit kasir/opname/cabang/pelanggan, serta **Mode Pencatatan** untuk pembukuan harian (*Auto-Match* faktur iPos) dan ekspor Excel 7-sheet di akhir bulan.
+3. Gunakan **Mode Analisis Data** untuk memantau margin, cetak label rak GDI Vektor & antrean cetak tahan kertas habis, audit kasir/opname/cabang/pelanggan, serta **Mode Pencatatan** untuk pembukuan harian (*Auto-Match* faktur iPos) dan ekspor Excel 7-sheet di akhir bulan.
 
 > **Privasi & Keamanan:** Seluruh proses baca `.i5bu` dan kedua database SQLite berjalan **100% lokal di komputer Anda**. Pemutakhiran dari versi sebelumnya cukup instal langsung — seluruh data dan catatan pembukuan tersimpan aman.
 
